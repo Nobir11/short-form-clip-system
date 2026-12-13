@@ -1,0 +1,17 @@
+# Media and generated clips
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.wav
+clips/
+out/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
