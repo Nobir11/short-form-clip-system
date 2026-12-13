@@ -1,180 +1,218 @@
 # Short-Form Clip System
 
-![License: MIT](https://img.shields.io/badge/license-MIT-orange.svg)
-![Format: Agent Skill](https://img.shields.io/badge/format-Agent%20Skill-111111.svg)
-![Python: stdlib only](https://img.shields.io/badge/python-stdlib%20only-blue.svg)
-
 **One long recording in. A week of publish-ready short-form clips out.**
+An AI agent skill that mines, scores, architects, captions, mixes, and
+cuts TikTok / Reels / Shorts clips from podcasts, interviews, webinars,
+and tutorials — optimized for Claude, usable by every agent.
 
-An agent skill (Claude Code, Codex, Cursor, and other skill-compatible
-agents) that turns a podcast, interview, webinar, or talk into a
-complete short-form clip package: scored moment mining, exact-timestamp
-clip plans, hook rewrites, caption scripts, per-platform variants, a
-posting cadence — and ffmpeg scripts that cut the actual vertical files.
-
-## The problem
-
-Every creator with long-form content hits the same wall:
-
-- A 60-minute podcast should become 5–10 vertical clips. Doing it by
-  hand takes **3–6 hours** of skilled editing — and most of that time
-  is *deciding*: scrubbing, re-listening, guessing which moment will
-  perform.
-- Outsourcing costs **$50–150 per clip** and still needs your judgment
-  on selection.
-- One-click AI clippers cut on volume and keywords. They slice
-  sentence starts, keep the setup and drop the payoff, write identical
-  captions for every platform, and can't tell a narrative peak from a
-  loud moment.
-- Meanwhile the cadence bar keeps rising: consistent short-form
-  presence means multiple posts a week, every week.
-
-The bottleneck is not editing speed. It is **selection judgment** —
-which 40 seconds, opened how, captioned how, posted where, in what
-order. This skill encodes that judgment as a repeatable system.
-
-## What you get
-
-Give the agent one recording or transcript; get back a clip package:
-
-- **Moment mining with a transparent Hook Score (0–100)** — every
-  candidate moment scored on hook, standalone clarity, payoff density,
-  emotion, specificity, and shareability, with reasons. Rejected
-  moments listed too, so selection is defensible.
-- **Clip architecture** — each clip built as hook (0–3s) → context →
-  payoff → loop/CTA, with exact start/end timestamps and a rewritten
-  on-screen text hook.
-- **Caption system** — 3–6 word chunks, phrase-boundary breaks,
-  keyword emphasis, safe-zone placement, multilingual and
-  mixed-language rules (including Bangla-English content).
-- **Platform variants** — TikTok, Reels, Shorts, LinkedIn, and X
-  versions with their own copy, CTA, length, and cover guidance.
-  No identical cross-posts, no watermark leaks.
-- **Cadence plan** — a posting calendar from the package, ordered so
-  the account never has two weak days in a row, plus a 48-hour review
-  loop that recalibrates the rubric to your audience.
-- **Runnable cutting scripts** — `clip_cut.py` cuts frame-accurate
-  clips, reframes to 1080×1920 with blurred-background fill, and burns
-  in captions from `.srt`. `hook_score.py` pre-ranks transcript
-  segments. Pure Python stdlib + ffmpeg; nothing to pip install.
-
-## Install
-
-With the skills CLI:
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Version](https://img.shields.io/badge/version-2.0.0-orange)
+![Skill format](https://img.shields.io/badge/agent--skill-SKILL.md-blue)
+![Scripts](https://img.shields.io/badge/scripts-6%20tested-brightgreen)
 
 ```bash
 npx skills add Nobir11/short-form-clip-system
 ```
 
-Or manually — clone into your agent's skills directory:
+Then ask your agent: *"Find the best clips in this podcast and cut
+them vertically with captions."*
 
+---
+
+## Why this exists
+
+Turning one hour of podcast into 5–10 vertical clips takes roughly
+3–6 hours of skilled editing — or $50–150 per outsourced clip. Most of
+that time is *deciding*: which moment, where exactly, what hook, what
+caption, which platform variant.
+
+One-click AI clippers automate the cutting and skip the deciding. They
+slice sentence starts, keep the setup and drop the payoff, and ship
+the same caption everywhere.
+
+This skill gives your agent the deciding system **and** the cutting
+tools: a transparent Hook Score rubric, per-second retention
+architecture, caption and sound standards, platform variants — plus
+six tested scripts that do the mechanical work with ffmpeg and verify
+their own output.
+
+## How is this free?
+
+Because the expensive part of editing was never the export button. It
+was judgment, and judgment written down as a system scales to everyone
+at zero marginal cost. You get the full system — the same workflow
+used to plan real clip packages — under MIT. Use it, fork it, ship
+with it. If it saves you a week of editing, a star helps other
+creators find it.
+
+## What you get
+
+| Piece | What it does |
+|---|---|
+| **SKILL.md** | The operating system: 5 editing modes, 7-stage workflow, retention spine (0–2s hook → loop), quality gates, agent execution protocol |
+| **Hook Score rubric** | Score any moment 0–100 across 6 weighted criteria, with worked examples |
+| **Hook library** | 30+ fill-in hook formulas, when each works and when it dies |
+| **Retention editing** | Pattern interrupts, the 8–10s cliff, re-hooks, seamless loops, pacing rules |
+| **Caption system** | Safe zones per platform, word emphasis, karaoke captions, whisper workflow |
+| **Sound design** | −14 LUFS targets, music ducking numbers, SFX placement, voice chain |
+| **B-roll & visuals** | Punch-ins, reframing without cutting faces, cover-safe composition |
+| **Title & thumbnail** | Titles, cover text, first-frame rules, 3:4 grid survival |
+| **Platform matrix** | TikTok / Reels / Shorts / LinkedIn / X specs and variant rules |
+| **Troubleshooting** | Caption drift, choppy FPS, clipping, reframe failures — diagnosed |
+| **Templates** | Clip plan JSON, caption presets, posting calendar, client brief |
+| **Examples** | Two full worked packages: podcast → 5 clips, tutorial → 3 clips |
+| **Evals** | Prompts + checklists to verify the skill behaves in your agent |
+
+### Six tested scripts (stdlib Python + ffmpeg, no pip installs)
+
+| Script | Job |
+|---|---|
+| `transcript_moments.py` | Transcript (.srt/.vtt/timestamped) → ranked candidate moments → clip-plan JSON |
+| `hook_score.py` | First-pass heuristic scorer for candidate segments |
+| `clip_cut.py` | Frame-accurate cuts, 1080×1920 blurred-bg reframe, caption burn-in, ffprobe-verified |
+| `silence_trim.py` | Detect dead air, emit trim plan or trimmed file |
+| `loudness.py` | Measure + two-pass normalize to −14 LUFS / −1 dBTP, verified after |
+| `caption_style.py` | SRT → styled ASS with platform safe-zone presets + karaoke emphasis |
+
+Every script was run against generated test media before shipping;
+outputs are verified (duration, resolution, LUFS), not assumed.
+
+## Honest comparison
+
+| | Manual editing | One-click AI clipper | This skill |
+|---|---|---|---|
+| Moment selection | Your taste, hours of scrubbing | Volume/keyword heuristics | Rubric-scored, reasons shown, you approve |
+| Hook | You rewrite it | First sentence as-is | 30+ formulas, payoff-first restructure |
+| Captions | Manual styling | Same style everywhere | Safe-zone presets per platform, karaoke |
+| Sound | Your DAW skills | Untouched | Silence trim + −14 LUFS verified |
+| Cost | 3–6 hrs or $50–150/clip | Subscription | Free, MIT, runs locally |
+| Weakness | Slow | No judgment | Needs an agent + ffmpeg; taste still yours |
+
+No tool guarantees reach. This one guarantees a defensible process:
+every clip selected for stated reasons, edited to stated standards,
+verified with stated numbers.
+
+## Install
+
+**Any agent (skills.sh):**
 ```bash
-# Claude Code (personal skills)
+npx skills add Nobir11/short-form-clip-system
+```
+
+**Claude Code:**
+```bash
 git clone https://github.com/Nobir11/short-form-clip-system ~/.claude/skills/short-form-clip-system
-
-# Project-local (agents that read .agents/skills)
-git clone https://github.com/Nobir11/short-form-clip-system .agents/skills/short-form-clip-system
 ```
+Then `/short-form-clip-system` or just describe the task — the
+description triggers it. Project-local: clone into `.claude/skills/`
+instead. Full guide: `references/claude-code-guide.md`.
 
-Requirements for the cutting scripts: Python 3.9+ and `ffmpeg` on PATH.
-The planning workflow (mining, scoring, captions, variants, cadence)
-works from a transcript alone.
+**Codex / Cursor / Gemini CLI / others:** clone into your agent's
+skills directory, or drop the repo in your project — `AGENTS.md` at
+the root routes any agent to `SKILL.md`. Per-agent instructions:
+`references/other-agents-guide.md`.
 
-## Usage
+**ChatGPT (custom GPT):** upload `SKILL.md` + the references you need
+as knowledge files; the adaptation notes are in the other-agents guide.
 
-Three prompts to start:
+**Requirements:** an AI agent; `ffmpeg` + `ffprobe` on PATH for the
+scripts (plan-only mode works without them); Python 3.8+.
 
-```text
-Find the best clips in this podcast transcript and build me a
-5-clip package for TikTok, Reels, and Shorts.
-```
+## Quickstart (60 seconds)
 
-```text
-Here's a 45-minute interview recording. Score the moments, pick the
-top 5, write hooks and caption scripts, and plan a week of posts.
-```
+1. Install (above).
+2. Give your agent a recording or transcript:
+   > "Use the short-form clip system on podcast-ep42.mp4. Five clips,
+   > TikTok + Reels + Shorts, goal is leads. Show me the scored table
+   > before cutting."
+3. Approve the table. The agent writes a plan JSON, cuts, captions,
+   trims silences, normalizes loudness, and reports verified numbers
+   per clip.
+4. Post from the calendar it generates. Feed results back; the rubric
+   calibration loop in `references/hook-score-rubric.md` sharpens
+   selection for your audience.
 
-```text
-Cut these clips vertically with captions burned in, using the plan
-in plan.json.
-```
+More prompts: "This clip dies at 8 seconds — diagnose and fix it."
+"Score these five moments and tell me which to post first."
+"Turn this webinar transcript into two weeks of posts."
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Long recording<br/>or transcript] --> B[1. Ingest &<br/>segment]
-    B --> C[2. Moment mining<br/>Hook Score 0-100]
-    C --> D[3. Clip architecture<br/>hook-context-payoff-loop]
-    D --> E[4. Caption system]
-    E --> F[5. Platform variants]
-    F --> G[6. Cadence plan]
-    G --> H[ffmpeg cuts<br/>1080x1920 + captions]
-    G --> I[48h review →<br/>recalibrate rubric]
+  A[Long recording] --> B[Transcribe<br/>word timestamps]
+  B --> C[Mine moments<br/>Hook Score]
+  C --> D[Architect clips<br/>hook→payoff→loop]
+  D --> E[Trim silences<br/>cut + reframe]
+  E --> F[Captions<br/>safe-zone styled]
+  F --> G[Loudness<br/>-14 LUFS verified]
+  G --> H[Platform variants<br/>+ posting calendar]
 ```
 
-1. **Ingest & transcribe** — word-level timestamps, segmented into
-   idea units.
-2. **Moment mining** — every unit scored; 75+ leads, below 45 is cut.
-   Diversity rules stop five clips making the same point.
-3. **Clip architecture** — open on the strongest sentence, protect the
-   payoff line, end on a loop or one soft CTA.
-4. **Caption system** — chunked, emphasized, safe-zone placed,
-   audience-language first.
-5. **Platform variants** — same core cut, different wrapper per
-   platform, staggered publishing.
-6. **Cadence & review** — calendar out, results back in; the rubric
-   drifts toward what your audience actually rewards.
+The agent decides; deterministic tools render. Plans are JSON files
+you can diff, edit, and re-render. Source media is never modified.
 
-See [examples/example-clip-package.md](examples/example-clip-package.md)
-for a full worked package: 45-minute podcast → 5 clips, scores,
-variants, calendar, and the rejected list.
+## Repository structure
 
-## Repo structure
-
-```text
+```
 short-form-clip-system/
-├── SKILL.md                        # The operating system (agent entry point)
-├── references/
-│   ├── hook-score-rubric.md        # 0-100 scoring rubric + worked examples
-│   ├── platform-matrix.md          # TikTok/Reels/Shorts/LinkedIn/X specs
-│   └── caption-system.md           # Chunking, emphasis, multilingual rules
-├── scripts/
-│   ├── clip_cut.py                 # ffmpeg cutting, reframe, caption burn-in
-│   └── hook_score.py               # Heuristic first-pass segment scorer
-└── examples/
-    └── example-clip-package.md     # Full worked example
+├── SKILL.md                  # operating system (start here)
+├── AGENTS.md                 # routing for non-Claude agents
+├── README.md  CHANGELOG.md  LICENSE
+├── references/               # depth, loaded on demand
+│   ├── hook-score-rubric.md  ├── hook-library.md
+│   ├── retention-editing.md  ├── caption-system.md
+│   ├── transcription-and-captions-advanced.md
+│   ├── sound-design.md       ├── broll-and-visuals.md
+│   ├── title-and-thumbnail.md├── platform-matrix.md
+│   ├── troubleshooting.md    ├── claude-code-guide.md
+│   ├── other-agents-guide.md └── sources.md
+├── scripts/                  # 6 tested tools, stdlib + ffmpeg
+├── templates/                # clip plan, presets, calendar, brief
+├── examples/                 # 2 full worked packages
+└── evals/                    # verify-it-works prompts
 ```
 
-## Who it's for
+## FAQ
 
-- **Podcasters and interviewers** sitting on hours of unclipped gold.
-- **Founders, coaches, and consultants** who record talks/webinars and
-  need a week of content from each one.
-- **Editors and social media managers** who want selection decisions
-  they can show a client, not vibes.
-- **Agencies** productizing repurposing as a service.
+**Does it work without Claude?** Yes — the format is the open Agent
+Skills standard. Codex, Cursor, Gemini CLI and others read the same
+folder; see the other-agents guide.
 
-## Honest limits
+**Do I need to code?** No. You talk to your agent; it runs the scripts.
+The scripts also run standalone if you prefer the terminal.
 
-- The Hook Score is a judgment aid, not a virality guarantee. It makes
-  selection consistent and explainable; your account's data calibrates
-  it over time.
-- Platform specs are documented as of December 2026 and change often —
-  verify before a large campaign.
-- Moment mining needs spoken narrative. Pure b-roll needs a different
-  workflow.
+**Will it make me viral?** Nobody honest can promise that. It removes
+the known failure modes — weak hooks, dead air, buried captions,
+clipping audio, context-free clips — and makes selection defensible.
+
+**What languages?** Caption guidance covers multilingual and
+mixed-language (e.g. Bangla-English) content; scripts are
+language-agnostic.
+
+**Can I use it commercially?** Yes, MIT. Client work included.
+
+## Roadmap
+
+- Face-tracking reframe helper (OpenCV optional path)
+- Beat-sync cut suggestions from music analysis
+- Retention-curve feedback template (paste analytics, get fix list)
+- More editing modes: webinar, livestream VOD, interview series
+
+## Contributing
+
+Issues and PRs welcome: hook formulas with evidence, platform spec
+updates (with dates), script fixes with a failing test case. Keep the
+house rules: no invented stats, heuristics labeled, scripts tested.
 
 ## Author
 
-Built by **Nobir Hossen** — Social Media Marketing Strategist, founder
-of Growthy Social. I build content systems that turn attention into
+Built by **Nobir Hossen** — social media marketing strategist,
+founder of Growthy Social. Content systems that turn attention into
 trust and client conversations.
 
-- Directory: [nobirhossen.xyz](https://nobirhossen.xyz)
-- Website: [nobirstrategy.online](https://nobirstrategy.online)
+- Website: [nobirhossen.xyz](https://nobirhossen.xyz)
+- Strategy: [nobirstrategy.online](https://nobirstrategy.online)
 - Threads: [@nobir.smm](https://www.threads.net/@nobir.smm)
 
-## License
-
-[MIT](LICENSE) — use it, fork it, ship clips with it.
+MIT © 2026 Nobir Hossen

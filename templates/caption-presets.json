@@ -1,0 +1,235 @@
+{
+    "$comment": "Caption presets for short-form-clip-system v2.0.0 (Dec 2026). Canvas 1080x1920. Universal safe zones: top 250, bottom 480, right 150, left 60; caption band y 1190-1400. Cap height >= 4% of frame height (~77px). One accent color per package. Adapt font to a font installed on the render machine; libass/ffmpeg silently substitute missing fonts.",
+    "canvas": {
+        "height": 1920,
+        "width": 1080
+    },
+    "presets": [
+        {
+            "accent_color": "#FF6A00",
+            "alignment": "center",
+            "backing_box": null,
+            "band_y_px": {
+                "bottom": 1400,
+                "top": 1190
+            },
+            "cap_height_min_px": 77,
+            "emphasis": {
+                "max_words_per_card": 2,
+                "style": "accent color",
+                "targets": [
+                    "numbers",
+                    "negations",
+                    "payoff word",
+                    "names"
+                ]
+            },
+            "font_family": "Inter, Poppins, Montserrat, DejaVu Sans",
+            "font_size_px": 64,
+            "font_weight": 800,
+            "id": "standard-chunked",
+            "max_display_seconds": 2.5,
+            "max_lines": 2,
+            "max_width_percent": 80,
+            "min_display_seconds": 0.8,
+            "shadow": {
+                "blur_px": 8,
+                "offset_y_px": 4,
+                "opacity": 0.45
+            },
+            "stroke": {
+                "color": "#000000",
+                "width_px": 6
+            },
+            "text_color": "#FFFFFF",
+            "text_hook": {
+                "band_y_px": {
+                    "bottom": 520,
+                    "top": 300
+                },
+                "display_seconds": 3,
+                "font_size_px": 88,
+                "on_frame_one": true,
+                "words": {
+                    "max": 9,
+                    "min": 4
+                }
+            },
+            "use_when": "Default talking-head/podcast clips; calm to medium energy explainers and stories.",
+            "words_per_card": {
+                "max": 6,
+                "min": 3
+            }
+        },
+        {
+            "alignment": "center",
+            "backing_box": null,
+            "band_y_px": {
+                "bottom": 1400,
+                "top": 1190
+            },
+            "cap_height_min_px": 77,
+            "emphasis": {
+                "max_words_per_card": 1,
+                "style": "weight or underline, distinct from karaoke highlight",
+                "targets": [
+                    "payoff word"
+                ]
+            },
+            "font_family": "Inter, Poppins, Montserrat, DejaVu Sans",
+            "font_size_px": 72,
+            "font_weight": 800,
+            "highlight_color": "#FF6A00",
+            "highlight_style": "current word switches to highlight color exactly on word start; no scale pop over the payoff word",
+            "id": "karaoke-highlight",
+            "max_display_seconds": 1.6,
+            "max_lines": 2,
+            "max_width_percent": 80,
+            "min_display_seconds": 0.8,
+            "requires_word_timings": true,
+            "shadow": {
+                "blur_px": 8,
+                "offset_y_px": 4,
+                "opacity": 0.45
+            },
+            "stroke": {
+                "color": "#000000",
+                "width_px": 7
+            },
+            "text_color": "#FFFFFF",
+            "text_hook": {
+                "band_y_px": {
+                    "bottom": 520,
+                    "top": 300
+                },
+                "display_seconds": 3,
+                "font_size_px": 92,
+                "on_frame_one": true,
+                "words": {
+                    "max": 9,
+                    "min": 4
+                }
+            },
+            "use_when": "High-energy hook/trend clips, fast speech, word-by-word highlight (ASS \\k tags, Remotion, or HyperFrames).",
+            "words_per_card": {
+                "max": 5,
+                "min": 1
+            }
+        },
+        {
+            "accent_color": "#FF6A00",
+            "alignment": "center",
+            "backing_box": {
+                "color": "#000000",
+                "corner_radius_px": 12,
+                "opacity": 0.35,
+                "padding_px": 16
+            },
+            "band_y_px": {
+                "bottom": 1400,
+                "top": 1190
+            },
+            "cap_height_min_px": 77,
+            "emphasis": {
+                "max_words_per_card": 1,
+                "style": "accent color",
+                "targets": [
+                    "numbers",
+                    "key claim"
+                ]
+            },
+            "font_family": "Inter, DejaVu Sans",
+            "font_size_px": 56,
+            "font_weight": 700,
+            "id": "minimal-professional",
+            "max_display_seconds": 2.5,
+            "max_lines": 2,
+            "max_width_percent": 78,
+            "min_display_seconds": 1.0,
+            "shadow": {
+                "blur_px": 6,
+                "offset_y_px": 3,
+                "opacity": 0.4
+            },
+            "stroke": {
+                "color": "#000000",
+                "width_px": 4
+            },
+            "text_color": "#FFFFFF",
+            "text_hook": {
+                "band_y_px": {
+                    "bottom": 500,
+                    "top": 300
+                },
+                "display_seconds": 3,
+                "font_size_px": 76,
+                "on_frame_one": true,
+                "words": {
+                    "max": 8,
+                    "min": 4
+                }
+            },
+            "use_when": "LinkedIn and professional contexts; polished, quieter captions; longer context cuts.",
+            "words_per_card": {
+                "max": 6,
+                "min": 4
+            }
+        },
+        {
+            "accent_color": "#FF6A00",
+            "alignment": "center",
+            "backing_box": null,
+            "band_y_px": {
+                "bottom": 1350,
+                "top": 1150
+            },
+            "cap_height_min_px": 77,
+            "emphasis": {
+                "max_words_per_card": 1,
+                "style": "accent color or ALL CAPS single word",
+                "targets": [
+                    "the word itself"
+                ]
+            },
+            "font_family": "Poppins, Inter, Montserrat, DejaVu Sans",
+            "font_size_px": 120,
+            "font_weight": 900,
+            "id": "big-word-impact",
+            "max_display_seconds": 1.3,
+            "max_lines": 1,
+            "max_width_percent": 84,
+            "min_display_seconds": 0.8,
+            "shadow": {
+                "blur_px": 10,
+                "offset_y_px": 5,
+                "opacity": 0.5
+            },
+            "stroke": {
+                "color": "#000000",
+                "width_px": 8
+            },
+            "text_color": "#FFFFFF",
+            "text_hook": null,
+            "use_when": "Single-word emphasis screens inside a clip (e.g. 'DOWN.') and very short hook clips. Use sparingly; not a full-clip caption style.",
+            "words_per_card": {
+                "max": 3,
+                "min": 1
+            }
+        }
+    ],
+    "rules": [
+        "Caption every spoken word; no silent gaps over speech.",
+        "Break chunks on phrase boundaries; never split a name, or a number from its unit.",
+        "Payoff card appears with the words, never before.",
+        "Never cover the speaker's mouth; test contrast on the brightest frame.",
+        "One accent color and one preset per package/series for recognition.",
+        "Cut first, caption second; word-timing JSON is the source of truth."
+    ],
+    "safe_zones_px": {
+        "bottom": 480,
+        "left": 60,
+        "right": 150,
+        "top": 250
+    },
+    "version": "2.0.0"
+}

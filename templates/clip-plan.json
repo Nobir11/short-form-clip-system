@@ -1,0 +1,137 @@
+{
+    "$comment": "Clip plan template for short-form-clip-system v2.0.0. Decide in JSON, render with tools, verify with ffprobe. Fields input/clips[].name/start/end/vertical/captions are consumed directly by scripts/clip_cut.py; the rest is decision metadata for agents and editors. Delete this comment and the example clip values when you copy the template. Timestamps: HH:MM:SS.mmm or seconds (float). Mark estimated times in notes with ~ and set timestamps_estimated true.",
+    "brand": {
+        "accent_color": "#FF6A00",
+        "cta_default": "follow",
+        "handle": "@example",
+        "words_to_avoid": []
+    },
+    "caption_language": "en",
+    "clips": [
+        {
+            "caption_preset": "standard-chunked",
+            "captions": "plans/captions/clip-01.srt",
+            "cover": {
+                "export": "clips/clip-01-cover.jpg",
+                "frame_at": "00:21:31.000",
+                "title": "Safe posts don't sell"
+            },
+            "cta": "How often do you post right now?",
+            "cut_notes": "Cut host question before in-point. Trim 0.9s pause inside clip. Keep breath before payoff line. Speech + text hook on frame 1; no logo/intro.",
+            "end": "00:21:48.000",
+            "ending": "loop",
+            "hook_score": {
+                "emotion_tension": 11,
+                "hook": 21,
+                "payoff_density": 17,
+                "reason": "Contradiction + number in sentence one; quotable payoff; result loops back to hook.",
+                "shareability": 8,
+                "specificity": 9,
+                "standalone_clarity": 18,
+                "total": 84
+            },
+            "lead_platform": "tiktok",
+            "name": "clip-01-posting-daily",
+            "reframe": "blurred-background-fill",
+            "rehook": "Show revenue screenshot briefly at 'revenue doubled' preview, or stakes line at 8-10s.",
+            "rehook_at_seconds": 9,
+            "schedule": {
+                "day": "Mon",
+                "stagger": [
+                    {
+                        "platform": "tiktok",
+                        "time_local": "19:00"
+                    },
+                    {
+                        "platform": "reels",
+                        "time_local": "21:00"
+                    }
+                ]
+            },
+            "spoken_hook": "We posted every day for 90 days and sales went down.",
+            "start": "00:21:04.200",
+            "text_hook": "Posting daily killed our sales",
+            "type": "story",
+            "variants": {
+                "linkedin": {
+                    "cta": "Discussion question for operators.",
+                    "length_note": "58s context cut including host question.",
+                    "post_copy": "Daily posting made our revenue worse. The algorithm wasn't punishing us; our team was burned out, so every post got safer. Operators: how do you set cadence without burning out the team?"
+                },
+                "reels": {
+                    "cta": "Save this before your next content calendar.",
+                    "post_copy": "We burned out our own team posting daily. Safe posts don't sell. Save this before your next content calendar."
+                },
+                "shorts": {
+                    "cta": "Watch the full episode.",
+                    "title": "We Posted Daily for 90 Days. Sales Dropped."
+                },
+                "tiktok": {
+                    "cta": "How often do you post right now?",
+                    "hashtags": [
+                        "#contentstrategy",
+                        "#smallbusiness",
+                        "#marketing"
+                    ],
+                    "post_copy": "90 days of daily posting. Sales went down. Here's what we changed"
+                }
+            },
+            "verify": {
+                "checked": false,
+                "duration_seconds": null,
+                "height": null,
+                "lufs_integrated": null,
+                "true_peak_dbtp": null,
+                "width": null
+            },
+            "vertical": true,
+            "word_timings": "plans/captions/clip-01.words.json",
+            "working_title": "Posting daily killed our sales"
+        }
+    ],
+    "goal": "authority + follower growth",
+    "input": "source/podcast-ep42.mp4",
+    "platforms": [
+        "tiktok",
+        "reels",
+        "shorts",
+        "linkedin"
+    ],
+    "rejected": [
+        {
+            "end": "00:15:05.000",
+            "hook_score_total": 44,
+            "reason": "Tool-stack list, no payoff line. Better as a text post.",
+            "start": "00:14:30.000"
+        }
+    ],
+    "render_defaults": {
+        "audio_bitrate_kbps": 160,
+        "audio_codec": "aac",
+        "crf": 19,
+        "fps": 30,
+        "height": 1920,
+        "loudness_lufs_integrated": -14,
+        "order_of_operations": [
+            "select",
+            "silence-trim",
+            "cut-reframe",
+            "captions",
+            "loudness"
+        ],
+        "sample_rate_hz": 48000,
+        "true_peak_dbtp": -1,
+        "video_codec": "libx264",
+        "width": 1080
+    },
+    "source": {
+        "duration_seconds": 2712,
+        "input": "source/podcast-ep42.mp4",
+        "notes": "Single camera 16:9, speaker centered. Source is read-only; fixes are plan changes + re-renders.",
+        "rights_confirmed": true,
+        "timestamps_estimated": false,
+        "title": "Podcast Ep. 42 \u2014 Rebuilding a content operation",
+        "transcript": "source/podcast-ep42.srt"
+    },
+    "version": "2.0.0"
+}
